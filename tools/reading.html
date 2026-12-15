@@ -1,0 +1,750 @@
+chinese-teaching-ai-system/
+│
+├── index.html                 ← 系統整合首頁
+│
+├── tools/
+│   ├── vocabulary.html        ← 生詞簡報生成器
+│   ├── grammar.html           ← 語法簡報生成器
+│   ├── visual.html            ← 生詞示意圖／影片生成器
+│   ├── textbook.html          ← 教材比對資料庫
+│   ├── information-gap.html   ← 資訊差工作單生成器
+│   ├── reading.html           ← 初級華語閱讀文本改寫器
+│   ├── listening.html         ← 漢字部件與識字活動生成器
+
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>初級華語閱讀文本改寫器</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 30px 16px;
+    font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+    background: #f3f5f7;
+    color: #263238;
+    line-height: 1.7;
+}
+
+.container {
+    max-width: 900px;
+    margin: auto;
+}
+
+header {
+    background: #344f67;
+    color: white;
+    padding: 30px;
+    border-radius: 12px;
+    margin-bottom: 24px;
+}
+
+header h1 {
+    margin: 0 0 8px;
+    font-size: 27px;
+}
+
+header p {
+    margin: 0;
+    color: #e1e9ef;
+}
+
+.section {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+h2 {
+    font-size: 19px;
+    color: #344f67;
+    margin-top: 0;
+    border-left: 4px solid #718da5;
+    padding-left: 12px;
+}
+
+label {
+    display: block;
+    font-weight: 600;
+    margin: 16px 0 7px;
+}
+
+textarea, select, input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccd4dc;
+    border-radius: 7px;
+    font-size: 15px;
+    font-family: inherit;
+    background: #fff;
+}
+
+textarea {
+    min-height: 180px;
+    resize: vertical;
+}
+
+textarea:focus, select:focus, input:focus {
+    outline: 2px solid #9bb2c6;
+    border-color: #718da5;
+}
+
+.hint {
+    color: #718096;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+.options {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+button {
+    border: none;
+    border-radius: 7px;
+    padding: 12px 20px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 18px;
+}
+
+.primary {
+    background: #344f67;
+    color: white;
+}
+
+.primary:hover {
+    background: #263d52;
+}
+
+.secondary {
+    background: #e6edf2;
+    color: #344f67;
+    margin-left: 8px;
+}
+
+.secondary:hover {
+    background: #d6e1e9;
+}
+
+#result {
+    display: none;
+    background: #f8fafb;
+    border: 1px solid #d9e1e7;
+    border-radius: 8px;
+    padding: 18px;
+    margin-top: 20px;
+}
+
+#output {
+    min-height: 320px;
+    background: white;
+    white-space: pre-wrap;
+    line-height: 1.8;
+}
+
+footer {
+    text-align: center;
+    color: #82909c;
+    font-size: 13px;
+    padding: 15px;
+}
+
+@media (max-width: 600px) {
+    .options {
+        grid-template-columns: 1fr;
+    }
+
+    header h1 {
+        font-size: 22px;
+    }
+
+    .section {
+        padding: 18px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+    <h1>初級華語閱讀文本改寫器</h1>
+    <p>Chinese Reading Text Simplifier</p>
+    <p>協助教師調整教材難度，並設計生詞整理與閱讀理解活動。</p>
+</header>
+
+<div class="section">
+    <h2>一、輸入教材資料</h2>
+
+    <label for="originalText">原始教材文本</label>
+    <textarea id="originalText"
+        placeholder="請在此貼上需要改寫的教材文章或閱讀短文..."></textarea>
+    <div class="hint">請輸入完整文本，以利 AI 掌握文章內容與上下文。</div>
+
+    <div class="options">
+        <div>
+            <label for="level">華語程度</label>
+            <select id="level">
+                <option value="初級 A1">初級 A1</option>
+                <option value="初級 A2">初級 A2</option>
+                <option value="初級（A1–A2）" selected>初級（A1–A2）</option>
+                <option value="中級 B1">中級 B1</option>
+                <option value="中級 B2">中級 B2</option>
+            </select>
+        </div>
+
+        <div>
+            <label for="questionCount">閱讀理解題數</label>
+            <select id="questionCount">
+                <option value="3">3 題</option>
+                <option value="5" selected>5 題</option>
+                <option value="8">8 題</option>
+                <option value="10">10 題</option>
+            </select>
+        </div>
+    </div>
+
+    <label for="vocabCount">預計整理的生詞數量</label>
+    <select id="vocabCount">
+        <option value="5">5 個</option>
+        <option value="8" selected>8 個</option>
+        <option value="10">10 個</option>
+        <option value="15">15 個</option>
+    </select>
+</div>
+
+<div class="section">
+    <h2>二、設定改寫需求</h2>
+
+    <label for="requirements">其他需求（選填）</label>
+    <textarea id="requirements"
+        style="min-height:100px"
+        placeholder="例如：保留原文主旨、使用日常生活詞彙、避免過長句子、適合課堂閱讀活動等..."></textarea>
+
+    <button class="primary" onclick="generatePrompt()">
+        產生 AI 改寫提示詞
+    </button>
+    <button class="secondary" onclick="clearForm()">
+        清除內容
+    </button>
+</div>
+
+<div class="section" id="result">
+    <h2>三、生成結果</h2>
+    <p class="hint">請複製以下提示詞，貼到 AI 工具中，即可進行文本改寫與題目設計。</p>
+
+    <textarea id="output" readonly></textarea>
+
+    <button class="primary" onclick="copyPrompt()">
+        複製提示詞
+    </button>
+    <span id="copyMessage" class="hint"></span>
+</div>
+
+<footer>
+    初級華語閱讀文本改寫器｜AI 輔助華語教學系統
+</footer>
+
+</div>
+
+<script>
+function generatePrompt() {
+    const text = document.getElementById("originalText").value.trim();
+    const level = document.getElementById("level").value;
+    const questionCount = document.getElementById("questionCount").value;
+    const vocabCount = document.getElementById("vocabCount").value;
+    const requirements = document.getElementById("requirements").value.trim();
+
+    if (!text) {
+        alert("請先輸入原始教材文本！");
+        return;
+    }
+
+    const prompt = `
+你是一位具有華語教學經驗的教師，請根據以下教材內容，設計適合外籍華語學習者的閱讀教材。
+
+【一、基本資料】
+華語程度：${level}
+生詞整理數量：${vocabCount} 個
+閱讀理解題數：${questionCount} 題
+
+【二、原始教材文本】
+${text}
+
+【三、文本改寫要求】
+1. 保留原文的核心主旨、重要資訊與主要事件。
+2. 依照指定華語程度調整詞彙、句型及文章難度。
+3. 優先使用常見、具體且符合日常生活情境的詞語。
+4. 避免過度複雜的句型及不必要的長句。
+5. 不得任意改變原文事實或加入無根據的資訊。
+6. 改寫後的文章應自然、通順，符合中文表達習慣。
+
+【四、請依照以下順序輸出】
+
+第一部分：簡化後的閱讀文本
+- 提供文章標題。
+- 輸出完整的改寫文章。
+- 保留原文重要內容，使文章具有完整性與連貫性。
+
+第二部分：生詞整理
+請整理 ${vocabCount} 個適合此程度學習者的生詞，並使用表格呈現：
+| 生詞 | 拼音 | 詞性 | 簡單解釋 | 短例句 |
+
+要求：
+- 生詞應優先選自改寫後的文章。
+- 解釋使用簡單、容易理解的中文。
+- 例句應符合學習者的程度。
+
+第三部分：閱讀理解題
+請設計 ${questionCount} 題閱讀理解題。
+題型應包含：
+- 文章內容理解
+- 細節資訊辨認
+- 簡單推論
+
+每題提供：
+1. 題目
+2. 選項（如為選擇題）
+3. 正確答案
+4. 簡短解析
+
+第四部分：教學建議
+簡要說明教師可以如何運用這篇改寫文章進行閱讀教學，並提出一項適合此程度學習者的課堂活動。
+
+【五、其他需求】
+${requirements || "無特殊需求，請依照指定程度與一般華語教學原則設計。"}
+
+請確保所有內容符合指定程度，並以繁體中文輸出。
+`;
+
+    document.getElementById("output").value = prompt.trim();
+    document.getElementById("result").style.display = "block";
+    document.getElementById("copyMessage").textContent = "";
+
+    document.getElementById("result").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+async function copyPrompt() {
+    const output = document.getElementById("output");
+
+    try {
+        await navigator.clipboard.writeText(output.value);
+        document.getElementById("copyMessage").textContent = "已成功複製！";
+    } catch (error) {
+        output.select();
+        document.execCommand("copy");
+        document.getElementById("copyMessage").textContent = "已複製提示詞！";
+    }
+}
+
+function clearForm() {
+    document.getElementById("originalText").value = "";
+    document.getElementById("requirements").value = "";
+    document.getElementById("result").style.display = "none";
+    document.getElementById("copyMessage").textContent = "";
+}
+</script>
+
+</body>
+</html>
+
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>漢字部件與識字活動生成器</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 30px 16px;
+    font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+    background: #f3f5f7;
+    color: #263238;
+    line-height: 1.7;
+}
+
+.container {
+    max-width: 900px;
+    margin: auto;
+}
+
+header {
+    background: #344f67;
+    color: white;
+    padding: 30px;
+    border-radius: 12px;
+    margin-bottom: 24px;
+}
+
+header h1 {
+    margin: 0 0 8px;
+    font-size: 27px;
+}
+
+header p {
+    margin: 0;
+    color: #e1e9ef;
+}
+
+.section {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+h2 {
+    font-size: 19px;
+    color: #344f67;
+    margin-top: 0;
+    border-left: 4px solid #718da5;
+    padding-left: 12px;
+}
+
+label {
+    display: block;
+    font-weight: 600;
+    margin: 16px 0 7px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccd4dc;
+    border-radius: 7px;
+    font-size: 15px;
+    font-family: inherit;
+    background: white;
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: 2px solid #9bb2c6;
+    border-color: #718da5;
+}
+
+textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.options {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.hint {
+    color: #718096;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+button {
+    border: none;
+    border-radius: 7px;
+    padding: 12px 20px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 18px;
+}
+
+.primary {
+    background: #344f67;
+    color: white;
+}
+
+.primary:hover {
+    background: #263d52;
+}
+
+.secondary {
+    background: #e6edf2;
+    color: #344f67;
+    margin-left: 8px;
+}
+
+.secondary:hover {
+    background: #d6e1e9;
+}
+
+#result {
+    display: none;
+    background: #f8fafb;
+    border: 1px solid #d9e1e7;
+    border-radius: 8px;
+    padding: 18px;
+    margin-top: 20px;
+}
+
+#output {
+    min-height: 380px;
+    background: white;
+    white-space: pre-wrap;
+    line-height: 1.8;
+}
+
+footer {
+    text-align: center;
+    color: #82909c;
+    font-size: 13px;
+    padding: 15px;
+}
+
+@media (max-width: 600px) {
+    .options {
+        grid-template-columns: 1fr;
+    }
+
+    header h1 {
+        font-size: 22px;
+    }
+
+    .section {
+        padding: 18px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+    <h1>漢字部件與識字活動生成器</h1>
+    <p>Chinese Character Component & Literacy Activity Generator</p>
+    <p>協助教師分析漢字結構，設計適合初級華語學習者的識字活動。</p>
+</header>
+
+<div class="section">
+    <h2>一、輸入目標漢字</h2>
+
+    <label for="characters">目標漢字</label>
+    <input
+        type="text"
+        id="characters"
+        placeholder="例如：明、休、好、林"
+    >
+    <div class="hint">可輸入一個或多個漢字，建議每次輸入 1–5 個字。</div>
+
+    <div class="options">
+        <div>
+            <label for="level">華語程度</label>
+            <select id="level">
+                <option value="初級 A1" selected>初級 A1</option>
+                <option value="初級 A2">初級 A2</option>
+                <option value="初級（A1–A2）">初級（A1–A2）</option>
+            </select>
+        </div>
+
+        <div>
+            <label for="activityType">識字練習類型</label>
+            <select id="activityType">
+                <option value="部件辨識">部件辨識</option>
+                <option value="字形配對">字形配對</option>
+                <option value="選字填空">選字填空</option>
+                <option value="造詞練習">造詞練習</option>
+                <option value="綜合識字練習" selected>綜合識字練習</option>
+            </select>
+        </div>
+    </div>
+</div>
+
+<div class="section">
+    <h2>二、設定教學需求</h2>
+
+    <div class="options">
+        <div>
+            <label for="wordCount">相關字詞數量</label>
+            <select id="wordCount">
+                <option value="3">3 組</option>
+                <option value="5" selected>5 組</option>
+                <option value="8">8 組</option>
+            </select>
+        </div>
+
+        <div>
+            <label for="questionCount">練習題數量</label>
+            <select id="questionCount">
+                <option value="3">3 題</option>
+                <option value="5" selected>5 題</option>
+                <option value="8">8 題</option>
+                <option value="10">10 題</option>
+            </select>
+        </div>
+    </div>
+
+    <label for="requirements">其他教學需求（選填）</label>
+    <textarea
+        id="requirements"
+        placeholder="例如：希望使用生活化例詞、避免太複雜的漢字知識、適合外籍初級學生等..."
+    ></textarea>
+
+    <button class="primary" onclick="generatePrompt()">
+        產生識字活動提示詞
+    </button>
+
+    <button class="secondary" onclick="clearForm()">
+        清除內容
+    </button>
+</div>
+
+<div class="section" id="result">
+    <h2>三、生成結果</h2>
+    <p class="hint">
+        複製以下提示詞，貼到 AI 工具中，即可取得漢字分析與識字練習。
+    </p>
+
+    <textarea id="output" readonly></textarea>
+
+    <button class="primary" onclick="copyPrompt()">
+        複製提示詞
+    </button>
+
+    <span id="copyMessage" class="hint"></span>
+</div>
+
+<footer>
+    漢字部件與識字活動生成器｜AI 輔助華語教學系統
+</footer>
+
+</div>
+
+<script>
+function generatePrompt() {
+    const characters = document.getElementById("characters").value.trim();
+    const level = document.getElementById("level").value;
+    const activityType = document.getElementById("activityType").value;
+    const wordCount = document.getElementById("wordCount").value;
+    const questionCount = document.getElementById("questionCount").value;
+    const requirements = document.getElementById("requirements").value.trim();
+
+    if (!characters) {
+        alert("請先輸入目標漢字！");
+        return;
+    }
+
+    const prompt = `
+你是一位具有華語教學經驗的教師，熟悉漢字結構、漢字部件與初級華語識字教學。
+
+請根據以下資料，設計適合外籍華語學習者的漢字識字教材。
+
+【一、基本資料】
+目標漢字：${characters}
+華語程度：${level}
+相關字詞數量：${wordCount} 組
+練習題數量：${questionCount} 題
+練習類型：${activityType}
+
+【二、漢字分析要求】
+
+請逐字分析目標漢字，並提供：
+
+1. 漢字的基本資訊：讀音、拼音及常見意思。
+2. 字形結構：例如左右結構、上下結構、獨體字等。
+3. 部件分析：指出漢字可以辨認的部件，說明各部件的位置與功能。
+4. 部件與字義的關係：若有明確的形義關係，請簡單說明；若沒有明確關係，不要勉強解釋。
+5. 特別注意：區分「部件」、「偏旁」與「部首」，避免將所有部件都當成具有獨立意義的字。
+
+【三、相關字詞整理】
+
+請依照目標漢字整理 ${wordCount} 組相關字詞，並使用表格呈現：
+
+| 相關字詞 | 拼音 | 詞義 | 簡單例句 |
+
+要求：
+- 優先選擇初級學習者常見的生活詞彙。
+- 例句應簡短、自然。
+- 避免使用過多超出指定程度的生詞。
+- 確認字詞與目標漢字的關係正確。
+
+【四、初級識字練習】
+
+請設計 ${questionCount} 題識字練習。
+
+練習類型：${activityType}
+
+可以依照以下方向設計：
+1. 部件辨識：找出漢字中的指定部件。
+2. 字形配對：將漢字與正確的字形或讀音配對。
+3. 選字填空：選擇適當的漢字完成詞語或句子。
+4. 造詞練習：使用指定漢字組成常見詞語。
+
+每題請提供：
+- 題目
+- 作答選項（如適用）
+- 正確答案
+- 簡短解析
+
+【五、教師教學建議】
+
+請提供：
+1. 一項適合初級華語學習者的識字教學活動。
+2. 教師可以如何引導學生觀察漢字部件。
+3. 一項幫助學生記憶漢字的方法。
+
+【六、其他需求】
+${requirements || "無特殊需求，請依照初級華語教學原則設計。"}
+
+請使用繁體中文輸出，內容必須正確、清楚，並符合指定華語程度。
+若漢字的部件分析存在不同觀點，請明確指出，不要提供不確定的字源解釋。
+`;
+
+    document.getElementById("output").value = prompt.trim();
+    document.getElementById("result").style.display = "block";
+    document.getElementById("copyMessage").textContent = "";
+
+    document.getElementById("result").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+async function copyPrompt() {
+    const output = document.getElementById("output");
+
+    try {
+        await navigator.clipboard.writeText(output.value);
+        document.getElementById("copyMessage").textContent = "已成功複製！";
+    } catch (error) {
+        output.select();
+        document.execCommand("copy");
+        document.getElementById("copyMessage").textContent = "已複製提示詞！";
+    }
+}
+
+function clearForm() {
+    document.getElementById("characters").value = "";
+    document.getElementById("requirements").value = "";
+    document.getElementById("result").style.display = "none";
+    document.getElementById("copyMessage").textContent = "";
+}
+</script>
+
+</body>
+</html>
