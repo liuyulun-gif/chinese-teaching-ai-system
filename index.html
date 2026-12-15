@@ -1,0 +1,628 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>生詞簡報提示詞生成器</title>
+<style>
+body{font-family:Arial,sans-serif;background:#f5f3ed;color:#29352e;margin:0}
+header{background:#294c3a;color:white;padding:25px}
+main{max-width:850px;margin:30px auto;padding:20px}
+.panel{background:white;padding:25px;border-radius:12px;margin-bottom:20px}
+label{display:block;font-weight:bold;margin-top:15px}
+input,textarea,select{width:100%;padding:10px;margin-top:5px;border:1px solid #ccc;border-radius:6px;box-sizing:border-box}
+textarea{min-height:90px}
+button{background:#294c3a;color:white;border:0;padding:12px 20px;border-radius:6px;margin-top:15px;cursor:pointer}
+.output{white-space:pre-wrap;background:#f0f4f0;padding:15px;border-radius:8px;margin-top:15px}
+</style>
+</head>
+<body>
+<header>
+<h1>生詞簡報製作提示詞生成器</h1>
+<p>AI-Powered Chinese Vocabulary Presentation Generator</p>
+</header>
+<main>
+<div class="panel">
+<h2>教學資料輸入</h2>
+
+<label>華語程度</label>
+<select id="level">
+<option>初級</option><option>中級</option><option>高級</option>
+</select>
+
+<label>目標生詞</label>
+<textarea id="words" placeholder="例如：精神、身體、健康、運動"></textarea>
+
+<label>教材文本</label>
+<textarea id="text" placeholder="請貼上教材課文"></textarea>
+
+<label>教學時間（分鐘）</label>
+<input type="number" id="time" value="20">
+
+<label>簡報頁數</label>
+<input type="number" id="pages" value="8">
+
+<label>其他要求</label>
+<textarea id="extra" placeholder="例如：例句簡短、使用生活情境"></textarea>
+
+<button onclick="generate()">生成提示詞</button>
+<button onclick="copyText()">複製內容</button>
+</div>
+
+<div class="panel">
+<h2>生成結果</h2>
+<div id="result" class="output">請輸入資料後生成。</div>
+</div>
+</main>
+
+<script>
+function generate(){
+let level=document.getElementById("level").value;
+let words=document.getElementById("words").value;
+let text=document.getElementById("text").value;
+let time=document.getElementById("time").value;
+let pages=document.getElementById("pages").value;
+let extra=document.getElementById("extra").value;
+
+if(!words.trim()){
+alert("請輸入目標生詞！");
+return;
+}
+
+let prompt=`你是一位專業華語教師，請設計一份${level}程度的生詞教學簡報。
+
+【目標生詞】
+${words}
+
+【教材文本】
+${text}
+
+【教學時間】
+${time}分鐘
+
+【簡報頁數】
+${pages}頁
+
+【設計要求】
+1. 提供生詞、拼音、詞性及簡單解釋。
+2. 提供常見搭配詞。
+3. 提供符合程度的短例句。
+4. 加入生活情境與圖片建議。
+5. 設計理解及應用練習。
+6. 附上練習答案。
+7. 避免使用超出${level}程度的詞彙。
+
+【其他要求】
+${extra}
+
+請使用繁體中文輸出完整簡報架構。`;
+
+document.getElementById("result").textContent=prompt;
+}
+
+function copyText(){
+navigator.clipboard.writeText(document.getElementById("result").textContent);
+alert("已複製！");
+}
+</script>
+</body>
+</html>
+
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>語法簡報提示詞生成器</title>
+<style>
+body{font-family:Arial,sans-serif;background:#f5f3ed;color:#29352e;margin:0}
+header{background:#294c3a;color:white;padding:25px}
+main{max-width:850px;margin:30px auto;padding:20px}
+.panel{background:white;padding:25px;border-radius:12px;margin-bottom:20px}
+label{display:block;font-weight:bold;margin-top:15px}
+input,textarea,select{width:100%;padding:10px;margin-top:5px;border:1px solid #ccc;border-radius:6px;box-sizing:border-box}
+textarea{min-height:90px}
+button{background:#294c3a;color:white;border:0;padding:12px 20px;border-radius:6px;margin-top:15px;cursor:pointer}
+.output{white-space:pre-wrap;background:#f0f4f0;padding:15px;border-radius:8px;margin-top:15px}
+</style>
+</head>
+<body>
+<header>
+<h1>語法點簡報製作提示詞生成器</h1>
+<p>Chinese Grammar Presentation Generator</p>
+</header>
+<main>
+<div class="panel">
+<h2>教學資料輸入</h2>
+
+<label>華語程度</label>
+<select id="level">
+<option>初級</option><option>中級</option><option>高級</option>
+</select>
+
+<label>目標語法點</label>
+<input id="grammar" placeholder="例如：把字句">
+
+<label>教材例句</label>
+<textarea id="example" placeholder="例如：我把書放在桌上。"></textarea>
+
+<label>教材文本</label>
+<textarea id="text" placeholder="請貼上教材內容"></textarea>
+
+<label>教學時間（分鐘）</label>
+<input type="number" id="time" value="25">
+
+<label>其他要求</label>
+<textarea id="extra" placeholder="例如：以家庭和校園情境為主"></textarea>
+
+<button onclick="generate()">生成提示詞</button>
+<button onclick="copyText()">複製內容</button>
+</div>
+
+<div class="panel">
+<h2>生成結果</h2>
+<div id="result" class="output">請輸入資料後生成。</div>
+</div>
+</main>
+
+<script>
+function generate(){
+let level=document.getElementById("level").value;
+let grammar=document.getElementById("grammar").value;
+let example=document.getElementById("example").value;
+let text=document.getElementById("text").value;
+let time=document.getElementById("time").value;
+let extra=document.getElementById("extra").value;
+
+if(!grammar.trim()){
+alert("請輸入語法點！");
+return;
+}
+
+let prompt=`你是一位專業華語教學設計者，請設計一份${level}程度的語法教學簡報。
+
+【目標語法點】
+${grammar}
+
+【教材例句】
+${example}
+
+【教材文本】
+${text}
+
+【教學時間】
+${time}分鐘
+
+【教學設計要求】
+1. 使用生活情境引導語法。
+2. 說明句型結構及使用條件。
+3. 提供正確例句與錯誤例句比較。
+4. 設計引導式操練。
+5. 設計情境對話活動。
+6. 安排學生口語應用。
+7. 提供練習答案及教師回饋建議。
+
+【其他要求】
+${extra}
+
+請依照「呈現與引導、操練、應用、延伸」四階段設計簡報，並使用繁體中文輸出。`;
+
+document.getElementById("result").textContent=prompt;
+}
+
+function copyText(){
+navigator.clipboard.writeText(document.getElementById("result").textContent);
+alert("已複製！");
+}
+</script>
+</body>
+</html>
+
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>生詞示意圖影片生成器</title>
+<style>
+body{font-family:Arial,sans-serif;background:#f5f3ed;color:#29352e;margin:0}
+header{background:#294c3a;color:white;padding:25px}
+main{max-width:850px;margin:30px auto;padding:20px}
+.panel{background:white;padding:25px;border-radius:12px;margin-bottom:20px}
+label{display:block;font-weight:bold;margin-top:15px}
+input,textarea,select{width:100%;padding:10px;margin-top:5px;border:1px solid #ccc;border-radius:6px;box-sizing:border-box}
+textarea{min-height:90px}
+button{background:#294c3a;color:white;border:0;padding:12px 20px;border-radius:6px;margin-top:15px;cursor:pointer}
+.output{white-space:pre-wrap;background:#f0f4f0;padding:15px;border-radius:8px;margin-top:15px}
+</style>
+</head>
+<body>
+<header>
+<h1>生詞示意表徵圖／影片生成器</h1>
+<p>Vocabulary Visual Representation Generator</p>
+</header>
+<main>
+<div class="panel">
+<h2>生詞資料輸入</h2>
+
+<label>目標生詞</label>
+<input id="word" placeholder="例如：跑步">
+
+<label>拼音及詞義</label>
+<input id="meaning" placeholder="例如：pǎobù；用雙腳交替移動">
+
+<label>教材例句</label>
+<textarea id="example" placeholder="例如：我每天早上去公園跑步。"></textarea>
+
+<label>華語程度</label>
+<select id="level">
+<option>初級</option><option>中級</option><option>高級</option>
+</select>
+
+<label>視覺呈現方式</label>
+<select id="type">
+<option>由AI判斷圖片或影片</option>
+<option>靜態圖片</option>
+<option>短影片</option>
+</select>
+
+<label>圖片風格</label>
+<select id="style">
+<option>卡通教學插畫</option>
+<option>寫實照片</option>
+<option>扁平插畫</option>
+</select>
+
+<button onclick="generate()">生成視覺提示詞</button>
+<button onclick="copyText()">複製內容</button>
+</div>
+
+<div class="panel">
+<h2>生成結果</h2>
+<div id="result" class="output">請輸入資料後生成。</div>
+</div>
+</main>
+
+<script>
+function generate(){
+let word=document.getElementById("word").value;
+let meaning=document.getElementById("meaning").value;
+let example=document.getElementById("example").value;
+let level=document.getElementById("level").value;
+let type=document.getElementById("type").value;
+let style=document.getElementById("style").value;
+
+if(!word.trim()||!example.trim()){
+alert("請輸入生詞及例句！");
+return;
+}
+
+let prompt=`你是一位華語教學視覺教材設計專家。
+
+【生詞】
+${word}
+
+【拼音及詞義】
+${meaning}
+
+【教材例句】
+${example}
+
+【學生程度】
+${level}
+
+【指定形式】
+${type}
+
+【圖片風格】
+${style}
+
+請完成以下工作：
+
+1. 判斷這個生詞是否適合使用圖片或影片呈現。
+2. 說明適合圖片或影片的理由。
+3. 分析畫面應呈現的人物、動作、物件及情境。
+4. 提供完整的AI圖片生成Prompt。
+5. 若適合影片，提供5至8秒的影片生成Prompt。
+6. 說明如何運用視覺素材幫助學生理解詞義。
+
+請確保畫面符合${level}程度的華語學習者需求。
+避免加入不必要的文字、字幕及對話框。`;
+
+document.getElementById("result").textContent=prompt;
+}
+
+function copyText(){
+navigator.clipboard.writeText(document.getElementById("result").textContent);
+alert("已複製！");
+}
+</script>
+</body>
+</html>
+
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>教材比對資料庫</title>
+<style>
+body{font-family:Arial,sans-serif;background:#f5f3ed;color:#29352e;margin:0}
+header{background:#294c3a;color:white;padding:25px}
+main{max-width:1000px;margin:30px auto;padding:20px}
+.panel{background:white;padding:25px;border-radius:12px;margin-bottom:20px}
+label{display:block;font-weight:bold;margin-top:12px}
+input,textarea,select{width:100%;padding:10px;margin-top:5px;border:1px solid #ccc;border-radius:6px;box-sizing:border-box}
+textarea{min-height:70px}
+button{background:#294c3a;color:white;border:0;padding:10px 16px;border-radius:6px;margin-top:15px;cursor:pointer}
+table{width:100%;border-collapse:collapse;margin-top:15px}
+th,td{border-bottom:1px solid #ddd;padding:10px;text-align:left}
+th{background:#e9eee9}
+</style>
+</head>
+<body>
+<header>
+<h1>教材比對資料庫</h1>
+<p>Chinese Textbook Comparison Database</p>
+</header>
+<main>
+<div class="panel">
+<h2>新增教材資料</h2>
+
+<label>教材名稱</label>
+<input id="book" placeholder="例如：當代中文課程">
+
+<label>冊次及課次</label>
+<input id="lesson" placeholder="例如：第二冊第八課">
+
+<label>華語程度</label>
+<select id="level">
+<option>初級</option><option>中級</option><option>高級</option><option>待確認</option>
+</select>
+
+<label>資料類別</label>
+<select id="kind">
+<option>詞彙</option><option>語法</option><option>溝通功能</option>
+</select>
+
+<label>詞彙或語法項目</label>
+<input id="item" placeholder="例如：精神、把字句">
+
+<label>教材例句或備註</label>
+<textarea id="note"></textarea>
+
+<label>資料來源及頁碼</label>
+<input id="source" placeholder="例如：第45頁">
+
+<button onclick="addData()">新增資料</button>
+</div>
+
+<div class="panel">
+<h2>教材資料查詢</h2>
+<input id="search" placeholder="輸入教材或詞彙搜尋" oninput="render()">
+<div style="overflow-x:auto">
+<table>
+<thead>
+<tr>
+<th>教材</th><th>程度</th><th>類別</th>
+<th>項目</th><th>來源</th><th>操作</th>
+</tr>
+</thead>
+<tbody id="list"></tbody>
+</table>
+</div>
+<button onclick="exportCSV()">匯出 CSV</button>
+</div>
+
+<div class="panel">
+<h2>官方參考資源</h2>
+<p><a href="https://coct.naer.edu.tw/" target="_blank">國家教育研究院相關華語資源</a></p>
+<p><a href="https://tocfl.edu.tw/" target="_blank">華語文能力測驗 TOCFL</a></p>
+</div>
+</main>
+
+<script>
+let data=[];
+
+function addData(){
+let record={
+book:book.value,
+lesson:lesson.value,
+level:level.value,
+kind:kind.value,
+item:item.value,
+note:note.value,
+source:source.value
+};
+
+if(!record.book.trim()||!record.item.trim()){
+alert("請輸入教材名稱及詞彙或語法項目！");
+return;
+}
+
+data.push(record);
+render();
+
+["book","lesson","item","note","source"].forEach(id=>{
+document.getElementById(id).value="";
+});
+}
+
+function render(){
+let q=search.value.toLowerCase();
+let result=data.map((d,i)=>({...d,index:i})).filter(d=>
+Object.values(d).join(" ").toLowerCase().includes(q)
+);
+
+list.innerHTML=result.map(d=>`
+<tr>
+<td>${escapeHTML(d.book)}<br>${escapeHTML(d.lesson)}</td>
+<td>${escapeHTML(d.level)}</td>
+<td>${escapeHTML(d.kind)}</td>
+<td>${escapeHTML(d.item)}<br>${escapeHTML(d.note)}</td>
+<td>${escapeHTML(d.source)}</td>
+<td><button onclick="removeData(${d.index})">刪除</button></td>
+</tr>
+`).join("");
+}
+
+function escapeHTML(s){
+return String(s).replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",
+'"':"&quot;","'":"&#39;"
+}[c]));
+}
+
+function removeData(i){
+data.splice(i,1);
+render();
+}
+
+function exportCSV(){
+if(!data.length){
+alert("目前沒有資料！");
+return;
+}
+let headers=["教材","課次","程度","類別","項目","備註","來源"];
+let keys=["book","lesson","level","kind","item","note","source"];
+let csv="\uFEFF"+[headers,...data.map(d=>keys.map(k=>d[k]))]
+.map(row=>row.map(x=>'"'+String(x??"").replace(/"/g,'""')+'"').join(","))
+.join("\r\n");
+
+let a=document.createElement("a");
+a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));
+a.download="教材比對資料.csv";
+a.click();
+URL.revokeObjectURL(a.href);
+}
+</script>
+</body>
+</html>
+
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Information Gap工作單生成器</title>
+<style>
+body{font-family:Arial,sans-serif;background:#f5f3ed;color:#29352e;margin:0}
+header{background:#294c3a;color:white;padding:25px}
+main{max-width:850px;margin:30px auto;padding:20px}
+.panel{background:white;padding:25px;border-radius:12px;margin-bottom:20px}
+label{display:block;font-weight:bold;margin-top:15px}
+input,textarea,select{width:100%;padding:10px;margin-top:5px;border:1px solid #ccc;border-radius:6px;box-sizing:border-box}
+textarea{min-height:90px}
+button{background:#294c3a;color:white;border:0;padding:12px 20px;border-radius:6px;margin-top:15px;cursor:pointer}
+.output{white-space:pre-wrap;background:#f0f4f0;padding:15px;border-radius:8px;margin-top:15px}
+</style>
+</head>
+<body>
+<header>
+<h1>Information Gap 工作單生成器</h1>
+<p>Information Gap Worksheet Generator</p>
+</header>
+<main>
+<div class="panel">
+<h2>活動資料輸入</h2>
+
+<label>活動主題</label>
+<input id="topic" placeholder="例如：週末活動">
+
+<label>華語程度</label>
+<select id="level">
+<option>初級</option><option>中級</option><option>高級</option>
+</select>
+
+<label>目標詞彙</label>
+<textarea id="words" placeholder="例如：星期六、星期日、打球、看電影"></textarea>
+
+<label>目標語法點</label>
+<textarea id="grammar" placeholder="例如：你星期六有空嗎？"></textarea>
+
+<label>題目／資訊項目數量</label>
+<input type="number" id="count" value="6">
+
+<label>活動時間（分鐘）</label>
+<input type="number" id="time" value="10">
+
+<label>情境補充</label>
+<textarea id="context" placeholder="例如：兩位學生要一起安排週末行程"></textarea>
+
+<button onclick="generate()">生成工作單提示詞</button>
+<button onclick="copyText()">複製內容</button>
+</div>
+
+<div class="panel">
+<h2>生成結果</h2>
+<div id="result" class="output">請輸入資料後生成。</div>
+</div>
+</main>
+
+<script>
+function generate(){
+let topic=document.getElementById("topic").value;
+let level=document.getElementById("level").value;
+let words=document.getElementById("words").value;
+let grammar=document.getElementById("grammar").value;
+let count=document.getElementById("count").value;
+let time=document.getElementById("time").value;
+let context=document.getElementById("context").value;
+
+if(!topic.trim()){
+alert("請輸入活動主題！");
+return;
+}
+
+let prompt=`你是一位專業華語教師，請設計一份Information Gap資訊差活動。
+
+【活動主題】
+${topic}
+
+【華語程度】
+${level}
+
+【目標詞彙】
+${words}
+
+【目標語法】
+${grammar}
+
+【資訊項目數量】
+${count}
+
+【活動時間】
+${time}分鐘
+
+【活動情境】
+${context}
+
+【設計要求】
+一、設計學生A工作單。
+二、設計學生B工作單。
+三、A與B必須持有不同且互補的資訊。
+四、學生必須透過提問及回答交換資訊。
+五、提供必要的句型提示。
+六、設計教師版答案。
+七、提供活動流程及時間安排。
+八、所有詞彙及句型須符合${level}程度。
+
+請注意：不能讓A或B單獨看到完整答案，必須透過雙方溝通才能完成任務。
+
+請使用繁體中文輸出完整工作單。`;
+
+document.getElementById("result").textContent=prompt;
+}
+
+function copyText(){
+navigator.clipboard.writeText(document.getElementById("result").textContent);
+alert("已複製！");
+}
+</script>
+</body>
+</html>
