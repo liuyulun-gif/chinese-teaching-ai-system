@@ -1,0 +1,247 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 輔助華語備課系統</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+    background: #f3f5f7;
+    color: #293744;
+    line-height: 1.7;
+}
+
+header {
+    background: #344f67;
+    color: white;
+    padding: 55px 20px;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 32px;
+    margin: 0 0 12px;
+}
+
+header p {
+    margin: 5px 0;
+    color: #e0e8ee;
+}
+
+.subtitle {
+    font-size: 14px;
+    letter-spacing: 1px;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 35px auto;
+    padding: 0 20px;
+}
+
+.intro {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.intro h2 {
+    color: #344f67;
+}
+
+.intro p {
+    color: #667784;
+}
+
+.section-title {
+    color: #344f67;
+    font-size: 22px;
+    border-left: 5px solid #718da5;
+    padding-left: 13px;
+    margin: 35px 0 20px;
+}
+
+.tool-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.tool-card {
+    background: white;
+    border: 1px solid #e0e6eb;
+    border-radius: 12px;
+    padding: 23px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.04);
+    display: flex;
+    flex-direction: column;
+}
+
+.tool-number {
+    color: #718da5;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.tool-card h3 {
+    color: #344f67;
+    font-size: 19px;
+    margin: 8px 0;
+}
+
+.tool-card p {
+    color: #667784;
+    font-size: 14px;
+    flex-grow: 1;
+}
+
+.tool-button {
+    display: inline-block;
+    text-align: center;
+    text-decoration: none;
+    background: #344f67;
+    color: white;
+    padding: 10px 18px;
+    border-radius: 7px;
+    margin-top: 12px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.tool-button:hover {
+    background: #263d52;
+}
+
+.notice {
+    background: #e9eff3;
+    border-radius: 10px;
+    padding: 18px;
+    color: #526777;
+    font-size: 14px;
+    margin-top: 30px;
+}
+
+footer {
+    background: #344f67;
+    color: #e0e8ee;
+    text-align: center;
+    padding: 22px;
+    font-size: 13px;
+    margin-top: 50px;
+}
+
+@media (max-width: 650px) {
+    header h1 {
+        font-size: 25px;
+    }
+
+    .tool-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>AI 輔助華語備課系統</h1>
+    <p class="subtitle">AI-POWERED CHINESE TEACHING AND LEARNING SYSTEM</p>
+    <p>整合人工智慧與數位教學工具，提升華語教學與學習成效。</p>
+</header>
+
+<main class="container">
+
+    <div class="intro">
+        <h2>系統工具總覽</h2>
+        <p>
+            本系統提供教材設計、語法教學、生詞學習及識字活動等功能，
+            協助教師進行華語課程規劃，也支援學生自主練習。
+        </p>
+    </div>
+
+    <h2 class="section-title">一、教師備課工具</h2>
+
+    <div class="tool-grid">
+
+        <div class="tool-card">
+            <span class="tool-number">TOOL 01</span>
+            <h3>生詞簡報製作提示詞生成器</h3>
+            <p>依據目標生詞與教學程度，產生華語生詞簡報製作提示詞。</p>
+            <a class="tool-button" href="tools-all.html">進入工具</a>
+        </div>
+
+        <div class="tool-card">
+            <span class="tool-number">TOOL 02</span>
+            <h3>語法點簡報製作提示詞生成器</h3>
+            <p>輸入語法點與教材例句，產生語法教學簡報提示詞。</p>
+            <a class="tool-button" href="tools-all.html">進入工具</a>
+        </div>
+
+        <div class="tool-card">
+            <span class="tool-number">TOOL 03</span>
+            <h3>生詞示意表徵圖／影片生成器</h3>
+            <p>依據生詞與例句，產生適合視覺化教學的圖片或影片提示詞。</p>
+            <a class="tool-button" href="tools-all.html">進入工具</a>
+        </div>
+
+        <div class="tool-card">
+            <span class="tool-number">TOOL 04</span>
+            <h3>教材比對資料庫</h3>
+            <p>整理教材版本、課次、生詞與語法資料，協助教師進行教材比對。</p>
+            <a class="tool-button" href="tools-all.html">進入工具</a>
+        </div>
+
+        <div class="tool-card">
+            <span class="tool-number">TOOL 05</span>
+            <h3>Information Gap 工作單生成器</h3>
+            <p>依據教學主題與語言目標，設計資訊差活動工作單。</p>
+            <a class="tool-button" href="tools-all.html">進入工具</a>
+        </div>
+
+    </div>
+
+    <h2 class="section-title">二、自創華語教學工具</h2>
+
+    <div class="tool-grid">
+
+        <div class="tool-card">
+            <span class="tool-number">TOOL 06</span>
+            <h3>初級華語閱讀文本改寫器</h3>
+            <p>輸入原始教材文本，依照華語程度產生簡化文本、生詞整理與閱讀理解題。</p>
+            <a class="tool-button" href="tools/reading.html">進入工具</a>
+        </div>
+
+        <div class="tool-card">
+            <span class="tool-number">TOOL 08</span>
+            <h3>漢字部件與識字活動生成器</h3>
+            <p>分析目標漢字的部件與結構，整理相關字詞，並設計初級識字練習。</p>
+            <a class="tool-button" href="tools/character.html">進入工具</a>
+        </div>
+
+    </div>
+
+    <div class="notice">
+        <strong>系統使用說明</strong>
+        <p>
+            請依照教學需求選擇相應工具，輸入教材資料及設定條件，
+            即可產生可供後續華語教學設計使用的內容。
+        </p>
+    </div>
+
+</main>
+
+<footer>
+    AI 輔助華語備課系統｜Chinese Teaching and Learning System
+</footer>
+
+</body>
+</html>
